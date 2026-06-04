@@ -1,0 +1,4 @@
+gae-lambda:
+  values: [0.80, 0.95, 1.00]
+clip-epsilon:
+  values: [0.10, 0.20, 0.30]
