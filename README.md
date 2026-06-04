@@ -26,6 +26,7 @@ uv sync --extra dev --system-certs
 
 ```bash
 uv run pytest
+uv run ppo-lab dashboard
 uv run ppo-lab info
 uv run ppo-lab train --env CartPole-v1 --algo ppo --timesteps 5000 --seed 42
 uv run ppo-lab evaluate --checkpoint results/latest/checkpoint.pt --episodes 10
@@ -35,6 +36,9 @@ uv run ppo-lab play --checkpoint results/latest/checkpoint.pt --episodes 3
 ```
 
 `CartPole-v1` is the default. `LunarLander-v3` is optional and requires `uv sync --extra lander`.
+
+Use `uv run ppo-lab dashboard` as the single overview command. It lists every workflow option
+and shows whether the latest checkpoint, metrics, report, and screenshot assets exist.
 
 ## Output Files
 

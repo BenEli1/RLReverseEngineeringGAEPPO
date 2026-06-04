@@ -23,6 +23,40 @@ RENDER_OPT = typer.Option(False, "--render")
 
 
 @app.command()
+def dashboard() -> None:
+    """Show all available workflows and current project status."""
+
+    config = ConfigLoader().load_training()
+    latest = Path("results/latest")
+    checkpoint = latest / "checkpoint.pt"
+    metrics = latest / "metrics.csv"
+    screenshots = Path("assets/screenshots")
+    typer.echo("PPO + GAE Training Lab Dashboard")
+    typer.echo("=" * 34)
+    typer.echo(f"version: {__version__}")
+    typer.echo(f"default_env: {config.env_id}")
+    typer.echo(f"default_timesteps: {config.timesteps}")
+    typer.echo("")
+    typer.echo("Workflows:")
+    typer.echo("1. info       - show project and default config")
+    typer.echo("2. train      - train PPO on CartPole-v1 by default")
+    typer.echo("3. evaluate   - evaluate a saved checkpoint")
+    typer.echo("4. analyze    - generate plots and analysis report")
+    typer.echo("5. compare    - compare GAE lambda settings")
+    typer.echo("6. play       - render if possible, otherwise print rewards")
+    typer.echo("7. dashboard  - show this command menu and artifact status")
+    typer.echo("")
+    typer.echo("Latest run:")
+    typer.echo(f"- checkpoint: {'yes' if checkpoint.exists() else 'no'}")
+    typer.echo(f"- metrics: {'yes' if metrics.exists() else 'no'}")
+    typer.echo(f"- report: {'yes' if (latest / 'analysis_report.md').exists() else 'no'}")
+    typer.echo("")
+    typer.echo("README screenshots:")
+    for name in ["reward_curve.png", "losses.png", "ppo_diagnostics.png", "comparison_reward.png"]:
+        typer.echo(f"- {name}: {'yes' if (screenshots / name).exists() else 'no'}")
+
+
+@app.command()
 def info() -> None:
     """Show project information."""
 

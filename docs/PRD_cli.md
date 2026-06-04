@@ -6,7 +6,7 @@ Expose the training lab through clear commands.
 
 ## Requirements
 
-- Provide `train`, `evaluate`, `analyze`, `compare`, `play`, and `info`.
+- Provide `dashboard`, `train`, `evaluate`, `analyze`, `compare`, `play`, and `info`.
 - Use CartPole by default.
 - Avoid rendering requirements for tests.
 - Print useful output for each command.
@@ -14,6 +14,7 @@ Expose the training lab through clear commands.
 ## Acceptance Criteria
 
 - `ppo-lab info` works without a checkpoint.
+- `ppo-lab dashboard` shows all workflow options and artifact status.
 - `train` creates a run directory.
 - `evaluate` works with a checkpoint.
 - `play` falls back to printed rewards if rendering fails.

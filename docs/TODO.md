@@ -11,6 +11,7 @@
 | 3 | Implement GAE | Done | High | Ben Eli | Computes returns and normalized advantages |
 | 3 | Implement PPO loss and trainer | Done | High | Ben Eli | PPO ratio, clipping, value loss, entropy, KL, clip fraction |
 | 4 | Implement CLI services | Done | High | Ben Eli | train/evaluate/analyze/compare/play/info run |
+| 4 | Add dashboard command | Done | High | Ben Eli | Dashboard lists all workflows and latest artifact status |
 | 5 | Add exporters and plots | Done | Medium | Ben Eli | Metrics, plots, and report are written |
 | 6 | Add tests | Done | High | Ben Eli | Unit and integration tests cover core behavior |
 | 7 | Validate commands | Done | High | Ben Eli | lint, tests, and smoke commands pass |
